@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Favorite 🌸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dull-pink: #e2b4bd;
+            --dusty-rose: #9b6b6b;
+            --soft-glow: rgba(255, 255, 255, 0.3);
+            --text-color: #5d4e50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background: #fdf6f6;
+            color: var(--text-color);
+            overflow: hidden;
+            touch-action: pan-y;
+        }
+
+        /* Animated Background Gradient */
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #f7e1e5 0%, #fdf6f6 100%);
+            z-index: -1;
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: fixed;
+            bottom: -5vh;
+            pointer-events: none;
+            z-index: 100;
+            opacity: 0;
+            animation: floatUp 5s ease-in forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.5; }
+            100% { transform: translateY(-110vh) scale(1.5) rotate(45deg); opacity: 0; }
+        }
+
+        .scroller {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            height: 100vh;
+            width: 100vw;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .scroller::-webkit-scrollbar { display: none; }
+
+        .slide {
+            flex: 0 0 100vw;
+            height: 100vh;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+        }
+
+        /* Glassmorphism Card Effect */
+        .card {
+            background: var(--soft-glow);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 40px 20px;
+            border-radius: 30px;
+            box-shadow: 0 8px 32px rgba(226, 180, 189, 0.2);
+            max-width: 85%;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: var(--dusty-rose);
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+
+        .highlight {
+            color: #d18d99;
+            font-weight: 500;
+        }
+
+        /* Floating Swipe Indicator */
+        .swipe-box {
+            position: fixed;
+            bottom: 40px;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            opacity: 0.5;
+            text-transform: uppercase;
+        }
+
+        /* Special Surprise Button */
+        #surprise-btn {
+            margin-top: 20px;
+            background: var(--dull-pink);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div class="scroller">
+        <section class="slide">
+            <div class="card">
+                <p style="font-size: 2rem; margin-bottom: 10px;">☁️</p>
+                <h1>hey you.</h1>
+                <p>i put this together because i couldn't just let today pass by like any other day.</p>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="card">
+                <p style="font-size: 2rem; margin-bottom: 10px;">⌛</p>
+                <h1>finally...</h1>
+                <p>i've been waiting way too long to show you this. <span class="highlight">13 days</span> was actually painful lol, but i'm glad you're seeing it now.</p>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="card">
+                <p style="font-size: 2rem; margin-bottom: 10px;">🌸</p>
+                <h1>just a thought.</h1>
+                <p>you're easily my <span class="highlight">favorite person</span>. things just feel a lot more "right" when you're around.</p>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="card">
+                <p style="font-size: 2rem; margin-bottom: 10px;">🧸</p>
+                <h1>be happy.</h1>
+                <p>
